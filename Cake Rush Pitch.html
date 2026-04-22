@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CakeRush — Investor Pitch</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FDF6EC;
+    --warm-white: #FFFAF4;
+    --deep-plum: #1A0A2E;
+    --coral: #FF5C35;
+    --gold: #F5A623;
+    --soft-gold: #FCC97A;
+    --text-dark: #1A0A2E;
+    --text-mid: #4A3060;
+    --text-light: #8B7BA0;
+    --section-pad: 90px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--text-dark);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 60px;
+    background: rgba(253,246,236,0.88);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(245,166,35,0.15);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 900;
+    color: var(--coral);
+    letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--deep-plum); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--text-mid);
+    font-size: 0.82rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--coral); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+    padding: 120px 60px 60px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 80% 40%, rgba(245,166,35,0.13) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 10% 80%, rgba(255,92,53,0.08) 0%, transparent 55%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: var(--coral); color: white;
+    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 5px 14px; border-radius: 20px; margin-bottom: 22px;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 6vw, 6rem);
+    font-weight: 900; line-height: 1.02;
+    letter-spacing: -2px;
+    color: var(--deep-plum);
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+  .hero h1 em { color: var(--coral); font-style: italic; }
+  .hero-sub {
+    margin-top: 20px; font-size: 1.2rem; font-weight: 300; color: var(--text-mid); line-height: 1.6;
+    max-width: 460px;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+  .hero-tagline {
+    margin-top: 14px; font-size: 1rem; font-weight: 500; color: var(--gold);
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+  .hero-cta {
+    margin-top: 38px; display: flex; gap: 16px; flex-wrap: wrap;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+  .btn-primary {
+    padding: 14px 32px; background: var(--coral); color: white;
+    border: none; border-radius: 50px; font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; font-weight: 600; cursor: pointer; text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 6px 24px rgba(255,92,53,0.35);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(255,92,53,0.45); }
+  .btn-secondary {
+    padding: 14px 32px; background: transparent; color: var(--deep-plum);
+    border: 1.5px solid var(--deep-plum); border-radius: 50px; font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; font-weight: 600; cursor: pointer; text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+  }
+  .btn-secondary:hover { background: var(--deep-plum); color: white; }
+
+  .hero-visual {
+    display: flex; justify-content: center; align-items: center;
+    animation: fadeIn 1s 0.5s ease both;
+    position: relative;
+  }
+  .cake-graphic {
+    width: 380px; height: 380px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--soft-gold) 0%, var(--coral) 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9rem;
+    box-shadow: 0 30px 80px rgba(255,92,53,0.25), 0 0 0 20px rgba(245,166,35,0.08);
+    position: relative;
+    animation: float 4s ease-in-out infinite;
+  }
+  .badge {
+    position: absolute; top: 30px; right: -10px;
+    background: var(--deep-plum); color: var(--gold);
+    padding: 12px 18px; border-radius: 14px;
+    font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700;
+    white-space: nowrap;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  }
+  .badge small { display: block; font-family: 'DM Sans', sans-serif; font-size: 0.65rem; font-weight: 400; color: var(--soft-gold); margin-top: 2px; }
+
+  /* ── STATS STRIP ── */
+  .stats-strip {
+    background: var(--deep-plum);
+    padding: 40px 60px;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem; font-weight: 900; color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.8rem; color: rgba(255,255,255,0.55); margin-top: 6px; letter-spacing: 0.05em; text-transform: uppercase; }
+
+  /* ── SECTIONS ── */
+  section { padding: var(--section-pad) 60px; }
+
+  .section-eyebrow {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--coral); margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 700; line-height: 1.15; color: var(--deep-plum);
+    max-width: 580px;
+  }
+  .section-title em { color: var(--coral); font-style: italic; }
+
+  /* ── PROBLEM ── */
+  .problem { background: var(--warm-white); }
+  .problem-grid {
+    margin-top: 50px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+  }
+  .problem-card {
+    background: white; border-radius: 20px; padding: 32px;
+    border: 1px solid rgba(245,166,35,0.12);
+    box-shadow: 0 4px 20px rgba(26,10,46,0.05);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .problem-card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(26,10,46,0.1); }
+  .problem-icon { font-size: 2.4rem; margin-bottom: 16px; }
+  .problem-card h3 { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700; color: var(--deep-plum); margin-bottom: 10px; }
+  .problem-card p { font-size: 0.9rem; color: var(--text-mid); line-height: 1.6; }
+  .problem-stat { font-size: 1.5rem; font-weight: 700; color: var(--coral); margin-bottom: 6px; }
+
+  /* ── SOLUTION ── */
+  .solution-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; margin-top: 50px; }
+  .solution-list { list-style: none; display: flex; flex-direction: column; gap: 22px; }
+  .solution-item {
+    display: flex; gap: 18px; align-items: flex-start;
+    background: white; border-radius: 16px; padding: 22px 24px;
+    border-left: 4px solid var(--coral);
+    box-shadow: 0 2px 12px rgba(26,10,46,0.05);
+  }
+  .sol-icon { font-size: 1.8rem; flex-shrink: 0; }
+  .sol-content h4 { font-weight: 600; font-size: 1rem; margin-bottom: 5px; color: var(--deep-plum); }
+  .sol-content p { font-size: 0.85rem; color: var(--text-mid); line-height: 1.55; }
+  .solution-visual {
+    background: linear-gradient(145deg, var(--deep-plum) 0%, #2D1060 100%);
+    border-radius: 28px; padding: 40px;
+    display: flex; flex-direction: column; gap: 20px;
+  }
+  .promise-box {
+    background: rgba(245,166,35,0.12); border: 1px solid rgba(245,166,35,0.3);
+    border-radius: 14px; padding: 20px 24px; text-align: center;
+  }
+  .promise-box .big { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 900; color: var(--gold); }
+  .promise-box .label { font-size: 0.8rem; color: rgba(255,255,255,0.6); margin-top: 4px; letter-spacing: 0.08em; text-transform: uppercase; }
+
+  /* ── MARKET ── */
+  .market { background: var(--deep-plum); }
+  .market .section-eyebrow { color: var(--gold); }
+  .market .section-title { color: white; }
+  .market-grid { margin-top: 50px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .market-card {
+    border: 1px solid rgba(245,166,35,0.2); border-radius: 20px; padding: 32px;
+    background: rgba(255,255,255,0.04);
+  }
+  .market-num { font-family: 'Playfair Display', serif; font-size: 2.8rem; font-weight: 900; color: var(--gold); line-height: 1; }
+  .market-desc { font-size: 0.88rem; color: rgba(255,255,255,0.55); margin-top: 8px; line-height: 1.5; }
+  .market-highlight { margin-top: 40px; background: var(--coral); border-radius: 20px; padding: 28px 36px; display: flex; align-items: center; gap: 24px; }
+  .mh-icon { font-size: 2.5rem; }
+  .mh-text { font-size: 1rem; color: white; line-height: 1.5; }
+  .mh-text strong { font-size: 1.1rem; }
+
+  /* ── FEATURES ── */
+  .features-grid { margin-top: 50px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .feature-card {
+    background: white; border-radius: 22px; padding: 34px;
+    box-shadow: 0 4px 24px rgba(26,10,46,0.06);
+    border-top: 4px solid var(--gold);
+    transition: transform 0.25s;
+  }
+  .feature-card:hover { transform: translateY(-5px); }
+  .feat-icon { font-size: 2.8rem; margin-bottom: 16px; }
+  .feature-card h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; color: var(--deep-plum); margin-bottom: 10px; }
+  .feature-card p { font-size: 0.88rem; color: var(--text-mid); line-height: 1.6; }
+
+  /* ── REVENUE ── */
+  .revenue { background: var(--warm-white); }
+  .revenue-grid { margin-top: 50px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .rev-item {
+    background: white; border-radius: 18px; padding: 26px 28px;
+    display: flex; gap: 18px; align-items: center;
+    box-shadow: 0 2px 14px rgba(26,10,46,0.05);
+    border: 1px solid rgba(245,166,35,0.1);
+  }
+  .rev-dot { width: 48px; height: 48px; border-radius: 50%; background: var(--coral); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; }
+  .rev-info h4 { font-weight: 600; font-size: 0.95rem; color: var(--deep-plum); margin-bottom: 4px; }
+  .rev-info p { font-size: 0.82rem; color: var(--text-mid); }
+  .rev-pct { margin-left: auto; font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--coral); }
+
+  /* ── CAC TABLE ── */
+  .cac { background: var(--deep-plum); }
+  .cac .section-eyebrow { color: var(--gold); }
+  .cac .section-title { color: white; }
+  .cac-layout { margin-top: 50px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  table { width: 100%; border-collapse: collapse; }
+  table th { background: rgba(245,166,35,0.12); color: var(--gold); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 12px 16px; text-align: left; }
+  table td { padding: 12px 16px; font-size: 0.9rem; color: rgba(255,255,255,0.75); border-bottom: 1px solid rgba(255,255,255,0.06); }
+  table tr:last-child td { border-bottom: none; color: var(--gold); font-weight: 700; font-size: 1rem; }
+  .cac-verdict {
+    background: rgba(245,166,35,0.08); border: 1px solid rgba(245,166,35,0.25);
+    border-radius: 20px; padding: 30px;
+  }
+  .cac-verdict h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: white; margin-bottom: 16px; }
+  .compare-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
+  .compare-row:last-child { border: none; }
+  .compare-label { font-size: 0.88rem; color: rgba(255,255,255,0.6); }
+  .compare-val { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; }
+  .compare-val.bad { color: #FF7070; }
+  .compare-val.good { color: var(--gold); }
+  .saving { margin-top: 20px; background: var(--coral); border-radius: 12px; padding: 16px 20px; font-size: 0.9rem; color: white; font-weight: 500; }
+
+  /* ── FINANCIALS ── */
+  .financials-grid { margin-top: 50px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .fin-card {
+    background: white; border-radius: 18px; padding: 28px 22px; text-align: center;
+    box-shadow: 0 4px 20px rgba(26,10,46,0.06);
+  }
+  .fin-card .num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; color: var(--deep-plum); }
+  .fin-card .lbl { font-size: 0.8rem; color: var(--text-light); margin-top: 6px; text-transform: uppercase; letter-spacing: 0.08em; }
+  .fin-card .sub { font-size: 0.8rem; color: var(--coral); margin-top: 8px; font-weight: 500; }
+  .pitch-quote {
+    margin-top: 40px; background: var(--deep-plum); border-radius: 20px; padding: 36px 40px;
+    border-left: 5px solid var(--gold);
+  }
+  .pitch-quote p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.2rem; color: white; line-height: 1.7; }
+  .pitch-quote p strong { color: var(--gold); font-style: normal; }
+
+  /* ── GTM ── */
+  .gtm { background: var(--warm-white); }
+  .gtm-cards { margin-top: 50px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .gtm-card {
+    background: white; border-radius: 20px; padding: 30px;
+    box-shadow: 0 2px 16px rgba(26,10,46,0.05);
+  }
+  .gtm-card .tag { display: inline-block; background: var(--deep-plum); color: var(--gold); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 10px; border-radius: 20px; margin-bottom: 14px; }
+  .gtm-card h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; color: var(--deep-plum); margin-bottom: 10px; }
+  .gtm-card p { font-size: 0.87rem; color: var(--text-mid); line-height: 1.6; }
+
+  /* ── ASK / USE OF FUNDS ── */
+  .ask { background: var(--deep-plum); position: relative; overflow: hidden; }
+  .ask::before {
+    content: '';
+    position: absolute; top: -120px; right: -120px;
+    width: 500px; height: 500px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(245,166,35,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .ask .section-eyebrow { color: var(--gold); }
+  .ask .section-title { color: white; }
+
+  .ask-total {
+    margin-top: 40px;
+    background: var(--coral); border-radius: 20px; padding: 30px 36px;
+    display: flex; justify-content: space-between; align-items: center; gap: 20px;
+    flex-wrap: wrap;
+  }
+  .ask-total-label { font-size: 0.85rem; color: rgba(255,255,255,0.8); font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; }
+  .ask-total-amount { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 900; color: white; line-height: 1; }
+  .ask-total-sub { font-size: 0.82rem; color: rgba(255,255,255,0.75); margin-top: 6px; }
+  .ask-total-right { text-align: right; }
+  .ask-total-right .runway { font-size: 1.1rem; font-weight: 600; color: white; }
+  .ask-total-right .runway-sub { font-size: 0.8rem; color: rgba(255,255,255,0.7); margin-top: 4px; }
+
+  .funds-grid {
+    margin-top: 32px;
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;
+  }
+  .fund-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(245,166,35,0.2);
+    border-radius: 20px; padding: 28px 30px;
+    position: relative; overflow: hidden;
+    transition: background 0.25s, transform 0.25s;
+  }
+  .fund-card:hover { background: rgba(255,255,255,0.07); transform: translateY(-3px); }
+  .fund-card::before {
+    content: attr(data-num);
+    position: absolute; top: -12px; right: 18px;
+    font-family: 'Playfair Display', serif; font-size: 5rem; font-weight: 900;
+    color: rgba(245,166,35,0.06); line-height: 1; pointer-events: none;
+  }
+  .fund-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
+  .fund-icon { font-size: 2rem; }
+  .fund-range {
+    font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--gold);
+    text-align: right; line-height: 1.1;
+  }
+  .fund-range small { display: block; font-family: 'DM Sans', sans-serif; font-size: 0.68rem; color: rgba(245,166,35,0.6); font-weight: 400; margin-top: 2px; text-transform: uppercase; letter-spacing: 0.08em; }
+  .fund-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: white; margin-bottom: 10px; }
+  .fund-card p { font-size: 0.85rem; color: rgba(255,255,255,0.55); line-height: 1.65; }
+  .fund-card ul { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+  .fund-card ul li { font-size: 0.82rem; color: rgba(255,255,255,0.5); padding-left: 14px; position: relative; line-height: 1.5; }
+  .fund-card ul li::before { content: '→'; position: absolute; left: 0; color: var(--gold); font-size: 0.75rem; }
+
+  .ask-bar-wrap { margin-top: 32px; }
+  .ask-bar-label { display: flex; justify-content: space-between; font-size: 0.78rem; color: rgba(255,255,255,0.45); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.08em; }
+  .ask-bar { height: 10px; background: rgba(255,255,255,0.08); border-radius: 10px; overflow: hidden; display: flex; gap: 3px; }
+  .ask-bar-seg { height: 100%; border-radius: 10px; transition: width 1s ease; }
+  .seg-tech   { background: #7B5FFF; }
+  .seg-mkt    { background: var(--coral); }
+  .seg-ops    { background: var(--gold); }
+  .seg-team   { background: #4BC9B0; }
+  .ask-legend { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 14px; }
+  .legend-item { display: flex; align-items: center; gap: 7px; font-size: 0.78rem; color: rgba(255,255,255,0.5); }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+  .ask-pitch-quote {
+    margin-top: 32px;
+    background: rgba(245,166,35,0.07); border: 1px solid rgba(245,166,35,0.2);
+    border-left: 4px solid var(--gold);
+    border-radius: 0 16px 16px 0; padding: 28px 32px;
+  }
+  .ask-pitch-quote p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.1rem; color: white; line-height: 1.75; }
+  .ask-pitch-quote p strong { color: var(--gold); font-style: normal; }
+  .ask-pitch-quote .quote-label { font-family: 'DM Sans', sans-serif; font-size: 0.72rem; color: rgba(255,255,255,0.35); letter-spacing: 0.12em; text-transform: uppercase; margin-top: 14px; font-style: normal; }
+
+  /* ── FOOTER / CTA ── */
+  .final-cta {
+    background: var(--coral);
+    padding: 80px 60px; text-align: center;
+  }
+  .final-cta h2 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 900; color: white; margin-bottom: 16px; }
+  .final-cta p { font-size: 1.1rem; color: rgba(255,255,255,0.8); margin-bottom: 36px; }
+  .btn-white { padding: 16px 42px; background: white; color: var(--coral); border: none; border-radius: 50px; font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 700; cursor: pointer; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; display: inline-block; box-shadow: 0 8px 28px rgba(0,0,0,0.15); }
+  .btn-white:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(0,0,0,0.2); }
+  footer { background: var(--deep-plum); padding: 24px 60px; display: flex; justify-content: space-between; align-items: center; }
+  footer .logo { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 900; color: var(--gold); }
+  footer p { font-size: 0.8rem; color: rgba(255,255,255,0.35); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; } to { opacity: 1; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-16px); }
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 100px 24px 60px; }
+    .hero-visual { display: none; }
+    .stats-strip { grid-template-columns: repeat(2,1fr); padding: 40px 24px; }
+    section { padding: 60px 24px; }
+    .problem-grid, .features-grid, .market-grid, .gtm-cards { grid-template-columns: 1fr; }
+    .solution-layout, .cac-layout { grid-template-columns: 1fr; }
+    .revenue-grid { grid-template-columns: 1fr; }
+    .financials-grid { grid-template-columns: repeat(2,1fr); }
+    .final-cta, footer { padding: 60px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Cake<span>Rush</span></div>
+  <ul class="nav-links">
+    <li><a href="#problem">Problem</a></li>
+    <li><a href="#solution">Solution</a></li>
+    <li><a href="#market">Market</a></li>
+    <li><a href="#features">Product</a></li>
+    <li><a href="#financials">Financials</a></li>
+    <li><a href="#ask">The Ask</a></li>
+  </ul>
+  <a href="#contact" class="btn-primary" style="padding:10px 24px;font-size:0.82rem;">Invest Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div>
+    <div class="hero-tag">🚀 Seed Round Open</div>
+    <h1>Delivering <em>Celebrations,</em> Not Just Cakes.</h1>
+    <p class="hero-sub">Mumbai's first 30-minute premium cake delivery platform — built on hyper-local logistics, emotional loyalty, and a ₹1,000 Crore market gap.</p>
+    <p class="hero-tagline">📍 Mumbai's First 30-Minute Cake Delivery Service</p>
+    <div class="hero-cta">
+      <a href="#market" class="btn-primary">See the Opportunity</a>
+      <a href="#financials" class="btn-secondary">View Financials</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="cake-graphic">🎂
+      <div class="badge">30 min<small>Guaranteed Delivery</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<div class="stats-strip">
+  <div class="stat-item">
+    <div class="stat-num">55,000</div>
+    <div class="stat-label">Cakes Sold Daily in Mumbai</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">₹3 Cr</div>
+    <div class="stat-label">Daily Market Revenue</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">40%</div>
+    <div class="stat-label">Orders Are Last-Minute</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">₹140</div>
+    <div class="stat-label">Our CAC vs ₹250 Industry</div>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section class="problem" id="problem">
+  <div class="reveal">
+    <div class="section-eyebrow">The Problem</div>
+    <h2 class="section-title">The <em>"Cake Anxiety"</em> is Real.</h2>
+  </div>
+  <div class="problem-grid">
+    <div class="problem-card reveal">
+      <div class="problem-icon">📦</div>
+      <div class="problem-stat">15%</div>
+      <h3>Logistics Failure</h3>
+      <p>General food apps treat cakes like pizza. Result? 15% of cakes arrive damaged or shifted — a ruined celebration moment.</p>
+    </div>
+    <div class="problem-card reveal">
+      <div class="problem-icon">⏰</div>
+      <div class="problem-stat">40%</div>
+      <h3>The "Oops" Moment</h3>
+      <p>40% of cake orders are last-minute — forgotten birthdays, sudden plans — but getting a premium cake still takes 24 hours.</p>
+    </div>
+    <div class="problem-card reveal">
+      <div class="problem-icon">😶</div>
+      <div class="problem-stat">0</div>
+      <h3>Zero Experience</h3>
+      <p>Current apps offer a transactional utility. No warmth, no personalization, no celebration experience. Just logistics.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section id="solution">
+  <div class="reveal">
+    <div class="section-eyebrow">The Solution</div>
+    <h2 class="section-title">We Don't Just Deliver. <em>We Celebrate.</em></h2>
+  </div>
+  <div class="solution-layout">
+    <ul class="solution-list">
+      <li class="solution-item reveal">
+        <span class="sol-icon">🛵</span>
+        <div class="sol-content">
+          <h4>Specialized "Flat-Base" Logistics</h4>
+          <p>No backpacks. Dedicated riders trained for fragile handling. Cakes arrive perfect, every time.</p>
+        </div>
+      </li>
+      <li class="solution-item reveal">
+        <span class="sol-icon">📍</span>
+        <div class="sol-content">
+          <h4>Hyper-Local Inventory Model</h4>
+          <p>Starting with Andheri West, Bandra & Powai — high-density zones ensuring instant availability.</p>
+        </div>
+      </li>
+      <li class="solution-item reveal">
+        <span class="sol-icon">🎊</span>
+        <div class="sol-content">
+          <h4>Digital Celebration Experience</h4>
+          <p>Senders record video wishes. Receivers get AR Fireworks on delivery. We own the emotional moment.</p>
+        </div>
+      </li>
+    </ul>
+    <div class="solution-visual reveal">
+      <div class="promise-box">
+        <div class="big">30–45</div>
+        <div class="label">Minute Delivery Promise</div>
+      </div>
+      <div class="promise-box">
+        <div class="big">Top 50</div>
+        <div class="label">Local Legend Bakeries + Cloud Kitchens</div>
+      </div>
+      <div class="promise-box">
+        <div class="big">3×</div>
+        <div class="label">Higher Retention vs. Industry Average</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARKET -->
+<section class="market" id="market">
+  <div class="reveal">
+    <div class="section-eyebrow">The Opportunity</div>
+    <h2 class="section-title">A ₹1,000 Crore Slice of Mumbai.</h2>
+  </div>
+  <div class="market-grid">
+    <div class="market-card reveal">
+      <div class="market-num">55,000</div>
+      <div class="market-desc">Whole cakes sold daily in Mumbai. Demand is massive — and growing fast.</div>
+    </div>
+    <div class="market-card reveal">
+      <div class="market-num">₹3 Cr</div>
+      <div class="market-desc">Daily market revenue from cake sales. Multiply by 365 — that's over ₹1,000 Crore annually.</div>
+    </div>
+    <div class="market-card reveal">
+      <div class="market-num">5%</div>
+      <div class="market-desc">Our Year 2 target market capture — 2,750 orders/day. Achievable and highly defensible.</div>
+    </div>
+  </div>
+  <div class="market-highlight reveal">
+    <div class="mh-icon">⚡</div>
+    <div class="mh-text"><strong>The Structural Gap:</strong><br>Demand is rapidly shifting to "Instant" but the entire supply chain is stuck in "Pre-order." CakeRush is built for this exact inflection point.</div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="reveal">
+    <div class="section-eyebrow">Product</div>
+    <h2 class="section-title">Features That <em>Build Loyalty.</em></h2>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card reveal">
+      <div class="feat-icon">🕯️</div>
+      <h3>The "Cake Wallet"</h3>
+      <p>Earn "Candles" on every order — redeemable for discounts. A loyalty mechanic as delightful as the product itself.</p>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feat-icon">🎁</div>
+      <h3>Birthday "Gift" Program</h3>
+      <p>A free 200g Bento Cake for every loyal user on their birthday. CAC under ₹140 — 40% cheaper than Instagram Ads.</p>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feat-icon">🎆</div>
+      <h3>Digital Celebration</h3>
+      <p>Senders record video wishes. Receivers experience AR Fireworks when opening the app. We own the emotional peak.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REVENUE -->
+<section class="revenue" id="revenue">
+  <div class="reveal">
+    <div class="section-eyebrow">Business Model</div>
+    <h2 class="section-title">Multi-Stream <em>Monetization.</em></h2>
+  </div>
+  <div class="revenue-grid">
+    <div class="rev-item reveal">
+      <div class="rev-dot">🤝</div>
+      <div class="rev-info">
+        <h4>Bakery Commission</h4>
+        <p>18–22% from every partner bakery order</p>
+      </div>
+      <div class="rev-pct">22%</div>
+    </div>
+    <div class="rev-item reveal">
+      <div class="rev-dot">🚀</div>
+      <div class="rev-info">
+        <h4>Dynamic Delivery Fees</h4>
+        <p>Surge pricing on NYE, Christmas, Valentine's</p>
+      </div>
+      <div class="rev-pct">📈</div>
+    </div>
+    <div class="rev-item reveal">
+      <div class="rev-dot">✨</div>
+      <div class="rev-info">
+        <h4>"Celebration Tax" Upsells</h4>
+        <p>Candles, sashes, poppers, cards — high-margin add-ons at checkout</p>
+      </div>
+      <div class="rev-pct">70%</div>
+    </div>
+    <div class="rev-item reveal">
+      <div class="rev-dot">🌙</div>
+      <div class="rev-info">
+        <h4>"Midnight Magic" Premium</h4>
+        <p>₹99 extra for late-night delivery. Ad listings for partner visibility.</p>
+      </div>
+      <div class="rev-pct">₹99+</div>
+    </div>
+  </div>
+</section>
+
+<!-- CAC TABLE -->
+<section class="cac" id="cac">
+  <div class="reveal">
+    <div class="section-eyebrow">Unit Economics</div>
+    <h2 class="section-title">We Invest in Customers, <em>Not Ads.</em></h2>
+  </div>
+  <div class="cac-layout">
+    <div class="reveal">
+      <p style="color:rgba(255,255,255,0.55);font-size:0.9rem;margin-bottom:20px;">Cost breakdown of the Free Birthday Cake strategy</p>
+      <table>
+        <thead>
+          <tr><th>Component</th><th>Cost (INR)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>🎂 Product Cost (B2B)</td><td>₹80</td></tr>
+          <tr><td>📦 Premium Packaging</td><td>₹15</td></tr>
+          <tr><td>🛵 Delivery Logistics</td><td>₹45</td></tr>
+          <tr><td><strong>Total CAC</strong></td><td><strong>₹140</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="cac-verdict reveal">
+      <h3>40% Cheaper Than Facebook Ads</h3>
+      <div class="compare-row">
+        <span class="compare-label">Instagram/FB CAC (Mumbai)</span>
+        <span class="compare-val bad">₹200–250</span>
+      </div>
+      <div class="compare-row">
+        <span class="compare-label">CakeRush "Free Cake" CAC</span>
+        <span class="compare-val good">₹140</span>
+      </div>
+      <div class="compare-row">
+        <span class="compare-label">Retention vs. Industry</span>
+        <span class="compare-val good">3× Higher</span>
+      </div>
+      <div class="saving">💡 Saving ₹60–110 per customer <em>and</em> creating an emotional bond that no ad can buy.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FINANCIALS -->
+<section id="financials">
+  <div class="reveal">
+    <div class="section-eyebrow">Year 1 Projections</div>
+    <h2 class="section-title">Path to <em>Profitability.</em></h2>
+  </div>
+  <div class="financials-grid">
+    <div class="fin-card reveal">
+      <div class="num">200</div>
+      <div class="lbl">Active Bakeries</div>
+      <div class="sub">Target by Year 1</div>
+    </div>
+    <div class="fin-card reveal">
+      <div class="num">1,200</div>
+      <div class="lbl">Orders / Day</div>
+      <div class="sub">Daily Volume Goal</div>
+    </div>
+    <div class="fin-card reveal">
+      <div class="num">₹7.8L</div>
+      <div class="lbl">Projected GMV/Day</div>
+      <div class="sub">~₹28 Cr Annual</div>
+    </div>
+    <div class="fin-card reveal">
+      <div class="num">M14</div>
+      <div class="lbl">Break-even Target</div>
+      <div class="sub">Month 14</div>
+    </div>
+  </div>
+  <div class="pitch-quote reveal">
+    <p>"We don't burn money on ads. We invest money in our customers. Our Customer Acquisition Cost is <strong>₹140</strong>, which is <strong>40% lower</strong> than the industry average, and our retention is <strong>3× higher</strong> because we own the customer's most important day of the year."</p>
+  </div>
+</section>
+
+<!-- GTM -->
+<section class="gtm" id="gtm">
+  <div class="reveal">
+    <div class="section-eyebrow">Go-To-Market</div>
+    <h2 class="section-title">Winning <em>the Customer.</em></h2>
+  </div>
+  <div class="gtm-cards">
+    <div class="gtm-card reveal">
+      <div class="tag">B2C</div>
+      <h3>Midnight Campaign</h3>
+      <p>Owning the 11 PM–1 AM slot on social media — targeting the last-minute buyer at peak impulse time.</p>
+    </div>
+    <div class="gtm-card reveal">
+      <div class="tag">B2B</div>
+      <h3>Office Heroes Program</h3>
+      <p>Partnering with HR teams for automated employee birthday cakes — recurring bulk volume with zero churn.</p>
+    </div>
+    <div class="gtm-card reveal">
+      <div class="tag">Growth Hack</div>
+      <h3>Free Birthday Cake</h3>
+      <p>Driving massive app downloads with the birthday gift program. Unlock mechanism ensures first transaction before reward.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ASK / USE OF FUNDS -->
+<section class="ask" id="ask">
+  <div class="reveal">
+    <div class="section-eyebrow">The Investor Ask</div>
+    <h2 class="section-title">₹1.5–2.0 Crore Pre-Seed Round.</h2>
+  </div>
+
+  <div class="ask-total reveal">
+    <div>
+      <div class="ask-total-label">Raising</div>
+      <div class="ask-total-amount">₹1.5 – 2.0 Cr</div>
+      <div class="ask-total-sub">Pre-Seed · First Institutional Round</div>
+    </div>
+    <div class="ask-total-right">
+      <div class="runway">18-Month Runway</div>
+      <div class="runway-sub">To reach ₹5 Cr ARR & Series A readiness</div>
+      <div class="runway-sub" style="margin-top:8px;">🎯 20,000 transacting users · 50 bakery partners</div>
+    </div>
+  </div>
+
+  <div class="funds-grid">
+    <div class="fund-card reveal" data-num="01">
+      <div class="fund-header">
+        <span class="fund-icon">📱</span>
+        <div class="fund-range">₹30–40L<small>Allocation</small></div>
+      </div>
+      <h3>Tech & Gamification Build</h3>
+      <p>Building an interactive platform — not just a basic menu app.</p>
+      <ul>
+        <li>iOS & Android frontend app development</li>
+        <li>B2B vendor dashboard for 50 bakery partners</li>
+        <li>AR Video Wish integration</li>
+        <li>Gamified "Slice to Win" checkout architecture</li>
+      </ul>
+    </div>
+    <div class="fund-card reveal" data-num="02">
+      <div class="fund-header">
+        <span class="fund-icon">🎂</span>
+        <div class="fund-range">₹40–50L<small>Allocation</small></div>
+      </div>
+      <h3>Free Cake Marketing Engine</h3>
+      <p>Customer acquisition is our biggest lever — funding it before recurring revenue kicks in.</p>
+      <ul>
+        <li>₹28L on free cakes + logistics for 20,000 users</li>
+        <li>Hyper-local Instagram (11 PM–1 AM slot ownership)</li>
+        <li>Corporate B2B sales outreach in Andheri/Bandra/Powai</li>
+      </ul>
+    </div>
+    <div class="fund-card reveal" data-num="03">
+      <div class="fund-header">
+        <span class="fund-icon">🛵</span>
+        <div class="fund-range">₹30–40L<small>Allocation</small></div>
+      </div>
+      <h3>Operations & Logistics Setup</h3>
+      <p>Ensuring cakes don't get smashed — requires dedicated infrastructure initially.</p>
+      <ul>
+        <li>Dedicated "Fragile Goods" rider fleet via Shadowfax/Dunzo</li>
+        <li>Minimum daily payouts to keep riders zone-exclusive</li>
+        <li>Bulk "Safe-Lock" insulated packaging</li>
+        <li>City operations manager</li>
+      </ul>
+    </div>
+    <div class="fund-card reveal" data-num="04">
+      <div class="fund-header">
+        <span class="fund-icon">👥</span>
+        <div class="fund-range">₹50–70L<small>Allocation</small></div>
+      </div>
+      <h3>Team Salaries & 18-Month Runway</h3>
+      <p>The buffer that keeps the lights on while we fight for market share.</p>
+      <ul>
+        <li>Founders + Tech Lead + Vendor Onboarding Lead + CS Rep</li>
+        <li>Legal & compliance fees for the marketplace</li>
+        <li>20% emergency buffer for cost overruns</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="ask-bar-wrap reveal">
+    <div class="ask-bar-label">
+      <span>Use of Funds Breakdown</span>
+      <span>₹1.5 – 2.0 Crore Total</span>
+    </div>
+    <div class="ask-bar">
+      <div class="ask-bar-seg seg-tech"   style="width:22%"></div>
+      <div class="ask-bar-seg seg-mkt"    style="width:28%"></div>
+      <div class="ask-bar-seg seg-ops"    style="width:22%"></div>
+      <div class="ask-bar-seg seg-team"   style="width:28%"></div>
+    </div>
+    <div class="ask-legend">
+      <div class="legend-item"><div class="legend-dot" style="background:#7B5FFF"></div>Tech & App (22%)</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--coral)"></div>Marketing & CAC (28%)</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--gold)"></div>Operations (22%)</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#4BC9B0"></div>Team & Runway (28%)</div>
+    </div>
+  </div>
+
+  <div class="ask-pitch-quote reveal">
+    <p>"We are raising <strong>₹1.5 Crores</strong> to build the gamified CakeRush platform, lock down <strong>50 top-tier bakery partners</strong> in our Golden Triangle launch zone, and acquire our first <strong>20,000 transacting users</strong> over the next 18 months — bringing us to an Annualized Run Rate of <strong>₹5 Crores</strong>."</p>
+    <div class="quote-label">— The Investor Ask · CakeRush Pre-Seed Pitch</div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta" id="contact">
+  <h2>Join the Celebration Economy.</h2>
+  <p>CakeRush is raising its seed round to capture Mumbai's ₹1,000 Crore cake market.<br>Be part of the platform that owns the most emotional day of someone's year.</p>
+  <a href="mailto:invest@cakerush.in" class="btn-white">Lets Discuss Further - 8850011820</a>
+</section>
+
+<footer>
+  <div class="logo">CakeRush</div>
+  <p>Mumbai's Celebration-First Quick Commerce Platform · Seed Round 2025</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Stagger sibling reveals
+  document.querySelectorAll('.problem-grid, .features-grid, .market-grid, .gtm-cards, .revenue-grid, .financials-grid').forEach(grid => {
+    grid.querySelectorAll('.reveal').forEach((el, i) => {
+      el.style.transitionDelay = `${i * 0.1}s`;
+    });
+  });
+</script>
+</body>
+</html>
